@@ -1,891 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Valle Azul: El secreto del río — Imaginar Juntos</title>
-  <meta name="description" content="Valle Azul: El secreto del río. 120 páginas ilustradas a color. Para niños de 6 a 10 años. Disponible en Amazon.">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SX1BRPQ7JW"></script>
-  <script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-	  gtag('config', 'G-SX1BRPQ7JW');
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --azul:#3B9EE8; --azul-c:#87CEEB; --azul-n:#1A3A5C; --azul-p:#0D2B45;
-      --verde:#4CAF82; --dorado:#FFD166; --lav:#C4A8E8;
-      --crema:#FFFCF5; --naranja:#FF9A3C; --coral:#FF7F7F;
-    }
-    *{margin:0;padding:0;box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'Nunito',sans-serif;background:var(--crema);color:var(--azul-n);overflow-x:hidden;}
-    h1,h2,h3,h4{font-family:'Baloo 2',cursive;}
-
-    #particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
-    .pt{position:absolute;border-radius:50%;animation:fup linear infinite;opacity:0.1;}
-    @keyframes fup{0%{transform:translateY(105vh);opacity:0;}15%{opacity:0.14;}85%{opacity:0.08;}100%{transform:translateY(-30px);opacity:0;}}
-
-    /* NAV */
-    nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(6,18,36,0.95);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:10px 36px;border-bottom:1px solid rgba(135,206,235,0.12);}
-    .logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
-    .logo img{height:38px;border-radius:7px;box-shadow:0 2px 10px rgba(0,0,0,0.35);}
-    .logo-t{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;color:#fff;}
-    .logo-t span{color:var(--dorado);}
-    .nav-l{display:flex;gap:20px;list-style:none;}
-    .nav-l a{color:rgba(255,255,255,0.75);text-decoration:none;font-weight:700;font-size:0.86rem;font-family:'Baloo 2',cursive;transition:color .3s;}
-    .nav-l a:hover{color:var(--dorado);}
-    .nav-cta{background:var(--dorado);color:var(--azul-p);font-family:'Baloo 2',cursive;font-weight:800;font-size:0.86rem;padding:8px 18px;border-radius:40px;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 14px rgba(255,209,102,.28);}
-    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,209,102,.42);}
-
-    /* HERO */
-    #hero{min-height:100vh;background:linear-gradient(158deg,#060F1C 0%,#0D2B45 28%,#1A4A75 62%,#2B78B0 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 56px 60px;gap:48px;position:relative;overflow:hidden;}
-    .hglow{position:absolute;top:5%;right:5%;width:520px;height:520px;background:radial-gradient(circle,rgba(59,158,232,.15),transparent 65%);border-radius:50%;pointer-events:none;animation:gp 7s ease-in-out infinite;}
-    @keyframes gp{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-    .hdrops{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-    .hd{position:absolute;animation:hdf ease-in-out infinite;opacity:.42;}
-    @keyframes hdf{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(10deg);}}
-
-    /* hero text — clase renombrada a .hero-text para no colisionar con .htext de historia */
-    .hero-text{position:relative;z-index:2;}
-    .badge{display:inline-block;background:var(--dorado);color:var(--azul-p);font-family:'Baloo 2',cursive;font-weight:700;font-size:.78rem;padding:5px 17px;border-radius:40px;margin-bottom:18px;text-transform:uppercase;letter-spacing:1px;animation:bp 2.5s ease-in-out infinite;}
-    @keyframes bp{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
-    .htitle{font-size:clamp(2.7rem,5.2vw,4.6rem);font-weight:800;color:#fff;line-height:1.06;margin-bottom:6px;text-shadow:0 4px 28px rgba(0,0,0,.42);}
-    .htitle .sub{font-size:clamp(1.25rem,2.7vw,2rem);color:var(--azul-c);display:block;font-weight:600;}
-    .hauthor{color:rgba(255,255,255,.75);font-size:.93rem;margin-bottom:16px;font-style:italic;}
-    .hdesc{color:#fff !important;font-size:1.02rem;line-height:1.8;margin-bottom:32px;max-width:460px;text-shadow:0 2px 14px rgba(0,0,0,.7);}
-    .hbtns{display:flex;gap:12px;flex-wrap:wrap;}
-    .btn-p{background:var(--dorado);color:var(--azul-p);font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;padding:13px 27px;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .3s,box-shadow .3s;box-shadow:0 6px 22px rgba(255,209,102,.36);}
-    .btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,209,102,.46);}
-    .btn-g{background:transparent;color:#fff;font-family:'Baloo 2',cursive;font-weight:700;font-size:.97rem;padding:12px 25px;border-radius:50px;border:2px solid rgba(255,255,255,.36);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .3s;}
-    .btn-g:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-2px);}
-    .hbook{position:relative;z-index:2;display:flex;justify-content:center;}
-    .hbook img{max-height:510px;width:auto;border-radius:15px;box-shadow:-10px 12px 0 rgba(0,0,0,.28),0 28px 70px rgba(0,0,0,.52);transform:rotate(-2deg);transition:transform .4s;}
-    .hbook img:hover{transform:rotate(0deg) scale(1.02);}
-
-    .wdiv{line-height:0;background:linear-gradient(158deg,#060F1C,#2B78B0);}
-    .wdiv svg{display:block;width:100%;}
-
-    section{position:relative;z-index:1;}
-    .wrap{max-width:1100px;margin:0 auto;padding:0 22px;}
-    .sh{text-align:center;margin-bottom:52px;}
-    .stag{font-family:'Baloo 2',cursive;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--azul);display:block;margin-bottom:9px;}
-    .stitle{font-size:clamp(1.85rem,3.7vw,2.65rem);font-weight:800;color:var(--azul-n);line-height:1.2;}
-    .sdesc{font-size:1rem;color:#6a8aaa;max-width:550px;margin:12px auto 0;line-height:1.8;}
-    .fi{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
-    .fi.vis{opacity:1;transform:translateY(0);}
-
-    /* ===== HISTORIA ===== */
-    #historia{padding:92px 0;background:var(--crema);}
-    .hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .hcard{background:linear-gradient(148deg,#08192E,#1A4A75);border-radius:26px;padding:40px 38px;color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 62px rgba(8,25,46,.32);}
-    .hcard::before{content:'';position:absolute;top:-50px;right:-50px;width:210px;height:210px;background:radial-gradient(circle,rgba(59,158,232,.2),transparent);border-radius:50%;}
-    .hcard-aut{width:100%;border-radius:16px;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.3);position:relative;z-index:1;}
-    .hcard h3{font-size:1.5rem;color:var(--dorado);margin-bottom:13px;position:relative;z-index:1;}
-    .hcard p{font-size:.96rem;line-height:1.9;color:rgba(255,255,255,.84);position:relative;z-index:1;margin-bottom:11px;}
-    .htext h2{font-size:clamp(1.75rem,3.3vw,2.55rem);font-weight:800;color:var(--azul-n);line-height:1.2;margin-bottom:17px;}
-    .htext h2 em{color:var(--azul);font-style:normal;}
-    .htext p{font-size:1rem;line-height:1.9;color:#4a6a88;margin-bottom:15px;}
-    .htext p strong{color:var(--azul-n);}
-    .qbox{background:linear-gradient(135deg,#EBF4FF,#EEE8FF);border-left:4px solid var(--azul);border-radius:0 15px 15px 0;padding:17px 22px 17px 26px;margin:20px 0;font-style:italic;font-size:1rem;color:var(--azul-n);position:relative;line-height:1.75;}
-    .qbox::before{content:'"';font-size:3.8rem;color:var(--azul);opacity:.16;position:absolute;top:-5px;left:9px;font-family:Georgia,serif;line-height:1;}
-    .qattr{display:block;margin-top:9px;font-size:.78rem;color:#8aabcc;font-style:normal;}
-    .boceto-box{margin-top:24px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.07);border:2px solid #EBF4FF;}
-    .boceto-box h4{font-size:.96rem;color:var(--azul-n);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
-    .boceto-box img{width:100%;border-radius:10px;border:2px solid #e4ecf5;}
-
-    /* ===== EL LIBRO ===== */
-    #libro{padding:92px 0;background:linear-gradient(180deg,#EBF5FF 0%,#EEF0FF 100%);position:relative;}
-    #libro::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--azul),var(--lav),var(--verde),var(--dorado),var(--coral));}
-    .libro-lay{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;}
-    .lbook-sticky{position:sticky;top:86px;}
-    .portada-w{border-radius:17px;overflow:hidden;box-shadow:-8px 10px 0 var(--azul-n),0 26px 62px rgba(0,0,0,.24);transform:rotate(-1.5deg);transition:transform .4s;line-height:0;}
-    .portada-w:hover{transform:rotate(0deg) scale(1.02);}
-    .portada-w img{width:100%;display:block;}
-    .amzbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#FF9900,#E07000);color:#fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:.95rem;padding:12px 20px;border-radius:50px;text-decoration:none;margin-top:16px;transition:transform .3s,box-shadow .3s;box-shadow:0 6px 20px rgba(255,107,0,.32);}
-    .amzbtn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,107,0,.42);}
-    .linfo h3{font-size:1.38rem;color:var(--azul-n);margin-bottom:11px;display:flex;align-items:center;gap:8px;}
-    .linfo p{font-size:1rem;line-height:1.9;color:#4a6a88;margin-bottom:13px;}
-    .ilgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0;}
-    .ili{border-radius:15px;overflow:hidden;line-height:0;cursor:pointer;transition:transform .3s;}
-    .ili:hover{transform:scale(1.03);}
-    .ili img{width:100%;height:auto;display:block;}
-    .ili.full{grid-column:1/-1;}
-    .ic{font-size:.8rem;color:#8aabcc;font-style:italic;text-align:center;margin-top:7px;}
-    .rar{background:linear-gradient(148deg,#08192E,#1A4A75);border-radius:18px;padding:24px 28px;margin:20px 0;color:#fff;}
-    .rar h4{font-size:1rem;color:var(--dorado);margin-bottom:13px;}
-    .rar ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-    .rar li{font-size:.87rem;color:rgba(255,255,255,.82);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
-    .rar li::before{content:'✦';color:var(--dorado);flex-shrink:0;margin-top:2px;}
-
-    /* misterio box */
-    .misterio-box{background:linear-gradient(135deg,#1a0a2e,#2d1052);border-radius:18px;padding:26px 28px;margin-top:22px;border:1px solid rgba(196,168,232,.3);}
-    .misterio-box h4{color:var(--lav);font-size:1rem;margin-bottom:14px;}
-    .misterio-personajes{display:flex;gap:20px;flex-wrap:wrap;}
-    .mp-item{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border-radius:14px;padding:16px 20px;flex:1;min-width:220px;}
-    .mp-img{height:90px;width:auto;max-width:70px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));}
-    .mp-info h5{font-size:.95rem;color:#fff;margin-bottom:6px;}
-    .mp-info p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.6;font-style:italic;}
-
-    /* ===== PERSONAJES ===== */
-    #personajes{padding:92px 0;background:var(--crema);}
-    .pj-main{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:32px;}
-    .pjcard{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 26px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s;border:3px solid transparent;}
-    .pjcard:hover{transform:translateY(-8px);box-shadow:0 18px 44px rgba(0,0,0,.13);}
-    .pjcard.c1:hover{border-color:var(--azul);}
-    .pjcard.c2:hover{border-color:var(--naranja);}
-    .pjcard.c3:hover{border-color:var(--verde);}
-    .pjcard.c4:hover{border-color:var(--lav);}
-    .pjimg{background:transparent;padding:18px 18px 0;display:flex;align-items:flex-end;justify-content:center;min-height:190px;}
-    .pjimg img{max-height:172px;width:auto;display:block;}
-    .pjbody{padding:16px 18px 20px;}
-    .pjbody h3{font-size:1.05rem;color:var(--azul-n);margin-bottom:5px;}
-    .pjrole{font-size:.74rem;font-family:'Baloo 2',cursive;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px;display:block;}
-    .c1 .pjrole{color:var(--azul);}
-    .c2 .pjrole{color:var(--naranja);}
-    .c3 .pjrole{color:var(--verde);}
-    .c4 .pjrole{color:#9B72D8;}
-    .pjbody p{font-size:.84rem;color:#6a8aaa;line-height:1.65;}
-    .pjtag{display:inline-block;font-size:.72rem;font-family:'Baloo 2',cursive;font-weight:700;padding:4px 11px;border-radius:40px;margin-top:9px;}
-    .c1 .pjtag{background:#EBF4FF;color:var(--azul);}
-    .c2 .pjtag{background:#FFF3E6;color:var(--naranja);}
-    .c3 .pjtag{background:#E8F7EF;color:var(--verde);}
-    .c4 .pjtag{background:#F3EEFF;color:#9B72D8;}
-
-    /* familia */
-    .familia-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:32px;}
-    .fam-card{background:linear-gradient(135deg,#FFF8EE,#FFF3F8);border-radius:22px;box-shadow:0 6px 26px rgba(0,0,0,.07);display:flex;align-items:flex-end;gap:0;transition:transform .3s;border:2px solid rgba(255,209,102,.25);}
-    .fam-card:hover{transform:translateY(-5px);}
-    .fam-img{height:160px;width:auto;max-width:130px;object-fit:contain;object-position:bottom;margin-bottom:0;padding:0 0 0 16px;mix-blend-mode:multiply;}
-    .fam-info{padding:20px 20px 20px 14px;flex:1;}
-    .fam-info h3{font-size:1.05rem;color:var(--azul-n);margin-bottom:5px;}
-    .fam-info .fam-role{font-size:.72rem;font-family:'Baloo 2',cursive;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--naranja);margin-bottom:8px;display:block;}
-    .fam-info p{font-size:.83rem;color:#6a8aaa;line-height:1.65;}
-
-    /* video */
-    .video-box{background:linear-gradient(148deg,#08192E,#1A4A75);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;}
-    .vbox-text h3{font-size:1.55rem;color:var(--dorado);margin-bottom:12px;}
-    .vbox-text p{font-size:.98rem;color:rgba(255,255,255,.82);line-height:1.8;}
-    .vwrap{border-radius:15px;overflow:hidden;box-shadow:0 10px 38px rgba(0,0,0,.3);line-height:0;}
-    .vwrap video{width:100%;display:block;}
-
-    /* ===== AUTOR ===== */
-    #autor{padding:92px 0;background:linear-gradient(180deg,#EBF5FF 0%,#F4F0FF 100%);}
-    .autor-lay{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    .autor-img{width:100%;border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.1);}
-    .atext h2{font-size:clamp(1.75rem,3.2vw,2.45rem);color:var(--azul-n);margin-bottom:16px;line-height:1.2;}
-    .atext h2 em{color:var(--azul);font-style:normal;}
-    .atext p{font-size:1rem;line-height:1.9;color:#4a6a88;margin-bottom:14px;}
-    .atext p strong{color:var(--azul-n);}
-    .abadges{display:flex;gap:13px;margin-top:24px;flex-wrap:wrap;}
-    .abadge{background:#fff;border:2px solid var(--azul);border-radius:50px;padding:9px 19px;display:flex;align-items:center;gap:9px;box-shadow:0 3px 14px rgba(59,158,232,.1);}
-    .abadge .em{font-size:1.35rem;}
-    .abadge strong{display:block;font-size:.9rem;color:var(--azul-n);}
-    .abadge span{font-size:.74rem;color:#7a97b5;}
-
-    /* ===== COLEGIOS ===== */
-    #colegios{padding:92px 0;background:var(--crema);}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px;}
-    .scard{background:#fff;border-radius:20px;padding:32px 20px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.06);transition:transform .3s;}
-    .scard:hover{transform:translateY(-5px);}
-    .snum{font-family:'Baloo 2',cursive;font-size:2.9rem;font-weight:800;background:linear-gradient(135deg,var(--azul),var(--lav));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:7px;}
-    .scard h4{font-size:.96rem;color:var(--azul-n);margin-bottom:8px;}
-    .scard p{font-size:.84rem;color:#7a97b5;line-height:1.6;}
-    .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-    .soccard{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;}
-    .soch{display:flex;align-items:center;gap:11px;}
-    .sicn{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
-    .sig{background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCAF45);}
-    .splatf{font-family:'Baloo 2',cursive;font-size:.78rem;color:#7a97b5;}
-    .shandle{font-size:.91rem;font-weight:700;color:var(--azul-n);}
-    .soccard p{font-size:.88rem;color:#4a6a88;line-height:1.7;flex:1;}
-    .slink{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#EBF4FF,#F0EAFF);color:var(--azul);font-family:'Baloo 2',cursive;font-weight:700;font-size:.81rem;padding:7px 15px;border-radius:40px;text-decoration:none;border:2px solid transparent;transition:border-color .3s,transform .3s;align-self:flex-start;}
-    .slink:hover{border-color:var(--azul);transform:translateY(-2px);}
-
-    /* ===== COMPRAR ===== */
-    #comprar{padding:92px 0;background:linear-gradient(180deg,#EBF5FF 0%,var(--crema) 100%);text-align:center;}
-    .amzhero{max-width:720px;margin:0 auto;background:linear-gradient(145deg,#FF9900,#E07000);border-radius:28px;padding:58px 50px;color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 62px rgba(255,107,0,.27);}
-    .amzhero::before{content:'';position:absolute;top:-65px;right:-65px;width:250px;height:250px;background:rgba(255,255,255,.08);border-radius:50%;}
-    .amzhero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;background:rgba(255,255,255,.06);border-radius:50%;}
-    .amzhero h2{font-size:2.2rem;margin-bottom:11px;position:relative;z-index:1;}
-    .ldatos{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-bottom:24px;position:relative;z-index:1;}
-    .dato{background:rgba(255,255,255,.18);border-radius:40px;padding:6px 15px;font-size:.84rem;font-weight:600;}
-    .amzhero p{font-size:1.03rem;opacity:.9;margin-bottom:32px;position:relative;z-index:1;line-height:1.7;}
-    .amzbig{background:#fff;color:#CC6600;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.18rem;padding:16px 44px;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:transform .3s,box-shadow .3s;box-shadow:0 8px 26px rgba(0,0,0,.17);position:relative;z-index:1;}
-    .amzbig:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 42px rgba(0,0,0,.23);}
-    .mpstrip{max-width:720px;margin:24px auto 0;background:#fff;border-radius:18px;padding:24px 28px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.06);border:2px solid #EBF4FF;text-align:left;}
-    .mpico{font-size:2.6rem;flex-shrink:0;}
-    .mpstrip h4{font-size:.98rem;color:var(--azul-n);margin-bottom:5px;}
-    .mpstrip p{font-size:.88rem;color:#6a8aaa;line-height:1.7;}
-
-    /* ===== PUEBLO & COMPAÑEROS ===== */
-    #pueblo{padding:92px 0;background:linear-gradient(180deg,#F0F7FF 0%,#EEF0FF 100%);}
-    .pueblo-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:42px;flex-wrap:wrap;}
-    .ptab{background:white;border:2px solid #dce8f5;border-radius:50px;padding:9px 22px;font-family:'Baloo 2',cursive;font-weight:700;font-size:.88rem;color:#6a8aaa;cursor:pointer;transition:all .3s;}
-    .ptab.active,.ptab:hover{background:var(--azul);border-color:var(--azul);color:white;}
-    .pueblo-group{display:none;}
-    .pueblo-group.active{display:grid;}
-    .pg-clase{grid-template-columns:repeat(4,1fr);gap:18px;}
-    .pg-pueblo{grid-template-columns:repeat(4,1fr);gap:18px;}
-    .pc{background:white;border-radius:18px;padding:16px 14px 18px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;}
-    .pc:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(0,0,0,.12);}
-    .pc-img{height:140px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:12px;}
-    .pc-img img{max-height:130px;width:auto;object-fit:contain;mix-blend-mode:multiply;}
-    .pc h4{font-size:.92rem;color:var(--azul-n);margin-bottom:4px;}
-    .pc p{font-size:.78rem;color:#8aabcc;line-height:1.5;font-style:italic;}
-
-    /* ===== COLOREAR ===== */
-    #colorear{padding:92px 0;background:linear-gradient(180deg,#FFF8EE 0%,#FFF0FA 100%);position:relative;}
-    #colorear::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--naranja),var(--dorado),var(--verde),var(--azul),var(--lav));}
-    .color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:860px;margin:0 auto;}
-    .color-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;border:3px solid transparent;text-align:center;}
-    .color-card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.12);}
-    .color-thumb{background:linear-gradient(135deg,#f5f5f5,#e8ecf5);height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
-    .color-thumb::after{content:'Para colorear';position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.06);font-family:'Baloo 2',cursive;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8aabcc;padding:5px 0;}
-    .color-card-body{padding:16px 16px 20px;}
-    .color-card-body h4{font-size:1rem;color:var(--azul-n);margin-bottom:6px;}
-    .color-card-body p{font-size:.82rem;color:#8aabcc;line-height:1.55;margin-bottom:14px;}
-    .color-dl{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--azul),var(--lav));color:#fff;font-family:'Baloo 2',cursive;font-weight:700;font-size:.84rem;padding:9px 20px;border-radius:40px;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 14px rgba(59,158,232,.28);}
-    .color-dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,158,232,.38);}
-    .color-dl.disabled{background:linear-gradient(135deg,#ccc,#bbb);pointer-events:none;box-shadow:none;}
-    .color-note{text-align:center;margin-top:32px;font-size:.9rem;color:#8aabcc;font-style:italic;}
-
-    /* ===== REDES ===== */
-    #redes{padding:92px 0;background:linear-gradient(160deg,#060F1A 0%,#0D2B45 100%);text-align:center;position:relative;overflow:hidden;}
-    #redes::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:580px;height:580px;background:radial-gradient(circle,rgba(59,158,232,.09),transparent 65%);border-radius:50%;pointer-events:none;}
-    #redes .stitle{color:#fff;}
-    #redes .stag{color:var(--dorado);}
-    #redes .sdesc{color:rgba(255,255,255,.48);}
-    .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 auto 14px;}
-    .rg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto;}
-    .rc{border-radius:22px;padding:32px 20px;text-align:center;transition:transform .3s,box-shadow .3s;text-decoration:none;}
-    .rc:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.3);}
-    .rig{background:linear-gradient(145deg,#833AB4 0%,#FD1D1D 50%,#FCAF45 100%);}
-    .rtt{background:linear-gradient(145deg,#111,#69C9D0 50%,#EE1D52 100%);}
-    .rfb{background:linear-gradient(145deg,#1877F2,#0A58CA);}
-    .rth{background:linear-gradient(145deg,#101010,#444);}
-    .rx{background:linear-gradient(145deg,#111,#333);}
-    .ryt{background:linear-gradient(145deg,#c4302b,#FF0000);}
-    .ri{font-size:2.4rem;display:block;margin-bottom:11px;}
-    .rc h3{font-size:1.15rem;color:#fff;margin-bottom:6px;}
-    .rc p{font-size:.82rem;color:rgba(255,255,255,.72);line-height:1.55;margin-bottom:16px;}
-    .rh{background:rgba(255,255,255,.2);color:#fff;font-family:'Baloo 2',cursive;font-weight:700;font-size:.86rem;padding:7px 18px;border-radius:40px;display:inline-block;transition:background .3s;}
-    .rc:hover .rh{background:rgba(255,255,255,.32);}
-    /* YouTube especial con sub-secciones */
-    .ryt-full{grid-column:1/-1;max-width:960px;margin:0 auto;width:100%;background:linear-gradient(145deg,#1a0000,#c4302b 60%,#FF0000);border-radius:22px;padding:32px 36px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;transition:transform .3s,box-shadow .3s;text-decoration:none;}
-    .ryt-full:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(196,48,43,.4);}
-    .ryt-left h3{font-size:1.4rem;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
-    .ryt-left p{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.7;margin-bottom:16px;}
-    .ryt-pills{display:flex;gap:9px;flex-wrap:wrap;}
-    .ryt-pill{background:rgba(255,255,255,.18);color:#fff;font-family:'Baloo 2',cursive;font-weight:700;font-size:.78rem;padding:5px 14px;border-radius:40px;display:inline-flex;align-items:center;gap:5px;}
-    .ryt-right{display:flex;flex-direction:column;gap:12px;}
-    .ryt-series{background:rgba(255,255,255,.1);border-radius:15px;padding:16px 18px;border:1px solid rgba(255,255,255,.15);}
-    .ryt-series h4{font-size:.92rem;color:var(--dorado);margin-bottom:5px;display:flex;align-items:center;gap:7px;}
-    .ryt-series p{font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.55;}
-    .rnote{margin-top:28px;color:rgba(255,255,255,.36);font-size:.88rem;font-style:italic;}
-
-    footer{background:#02060C;padding:44px 20px;text-align:center;color:rgba(255,255,255,.32);font-size:.85rem;line-height:2.1;}
-    .flogo{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:#fff;display:block;margin-bottom:11px;}
-    .flogo span{color:var(--dorado);}
-    footer strong{color:rgba(255,255,255,.58);}
-    footer a{color:rgba(255,255,255,.36);text-decoration:none;}
-
-    @media(max-width:960px){
-      #hero{grid-template-columns:1fr;padding:80px 24px 48px;text-align:center;background:linear-gradient(158deg,#060F1C 0%,#0D2B45 40%,#1A4A75 100%);}
-      .hbook{order:-1;}
-      .hbook img{max-height:240px;}
-      .htitle{font-size:2.4rem;text-shadow:0 3px 20px rgba(0,0,0,.8);}
-      .htitle .sub{font-size:1.2rem;}
-      .hauthor{color:rgba(255,255,255,.85);text-shadow:0 2px 10px rgba(0,0,0,.7);font-size:.85rem;}
-      .hdesc{font-size:.92rem;margin:0 auto 24px;}
-      .hbtns{justify-content:center;}
-      .btn-p,.btn-g{font-size:.88rem;padding:11px 20px;}
-      /* fondo oscuro solo al bloque hero-text en móvil */
-      .hero-text{background:rgba(0,0,0,.28);border-radius:18px;padding:22px 18px;backdrop-filter:blur(4px);}
-      .hist-grid,.libro-lay,.autor-lay{grid-template-columns:1fr;gap:34px;}
-      .lbook-sticky{position:static;} .portada-w{max-width:240px;margin:0 auto;}
-      .pj-main{grid-template-columns:1fr 1fr;}
-      .pg-clase,.pg-pueblo{grid-template-columns:1fr 1fr;}
-      .familia-row{grid-template-columns:1fr;}
-      .rar ul{grid-template-columns:1fr;}
-      .stats{grid-template-columns:1fr 1fr;}
-      .social-grid{grid-template-columns:1fr;}
-      .color-grid{grid-template-columns:1fr 1fr!important;}
-      .rg{grid-template-columns:1fr 1fr;}
-      .rg2{grid-template-columns:1fr 1fr;}
-      .ryt-full{grid-template-columns:1fr;text-align:center;}
-      .ryt-pills{justify-content:center;}
-      .amzhero{padding:42px 24px;}
-      .mpstrip{flex-direction:column;text-align:center;}
-      .video-box{grid-template-columns:1fr;}
-      .misterio-personajes{flex-direction:column;}
-    }
-    @media(max-width:600px){
-      nav{padding:10px 14px;} .nav-l{display:none;}
-      .pj-main{grid-template-columns:1fr;}
-      .stats{grid-template-columns:1fr;}
-      .color-grid{grid-template-columns:1fr 1fr!important;}
-      .rg{grid-template-columns:1fr;}
-      .rg2{grid-template-columns:1fr;}
-      .ilgrid{grid-template-columns:1fr;}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d39">
+<title>Imaginar Juntos · Libros, aventuras y un mundo por descubrir</title>
+<meta name="description" content="Descubre Valle Azul, las aventuras ilustradas de Álex, Leo, Nube y Pik, y los vídeos de Ángel Explora. Un proyecto de Rafa y Ángel Mantas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#153c46;--paper:#fffaf0;--yellow:#ffce58;--blue:#087b9b;--muted:#537078}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}h1,h2,h3,.brand{font-family:Fredoka,sans-serif;font-weight:500;line-height:1.08}h1,h2,h3,p{margin-top:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit}a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d2511b;outline-offset:6px}.skip{position:fixed;left:10px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:10px}
+nav{position:sticky;top:0;background:#fffaf0f2;backdrop-filter:blur(16px);z-index:20;border-bottom:1px solid #173d4618}.nav-inner{max-width:1320px;margin:auto;min-height:82px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{text-decoration:none;font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.brand-mark{background:var(--ink);color:var(--yellow);border-radius:50% 50% 50% 12%;width:37px;height:37px;display:grid;place-items:center;font-size:25px;transform:rotate(-10deg)}.brand b{font-weight:500;color:var(--blue)}.navlinks{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:700}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--blue)}.menu{display:none}.btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;border-radius:100px;padding:13px 24px;background:var(--ink);color:white;text-decoration:none;font-weight:700;font-size:13px;border:1px solid transparent;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px);background:#0a6174}.btn.yellow{background:var(--yellow);color:var(--ink)}.btn.outline{border-color:#153c4640;background:transparent;color:var(--ink)}.buttons{display:flex;flex-wrap:wrap;gap:12px}
+.wrap{max-width:1220px;margin:auto;padding:0 5%}.hero{position:relative;min-height:730px;display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden;max-width:1600px;margin:auto}.hero-copy{padding:90px 4% 90px max(6%,calc((100vw - 1100px)/2));align-self:center;position:relative;z-index:2}.eyebrow{display:block;text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:23px;color:var(--blue)}h1{font-size:clamp(54px,5.7vw,88px);letter-spacing:-3px;margin-bottom:24px}h1 em{font-style:normal;color:var(--blue)}.hero-copy p{max-width:390px;font-size:16px;color:var(--muted);margin-bottom:30px}.hero-art{position:relative;min-height:620px;background:#b7e9e8;border-radius:46% 0 0 42%;overflow:hidden}.hero-art>img{width:100%;height:100%;object-fit:cover}.hero-sticker{position:absolute;bottom:45px;left:25px;transform:rotate(-8deg);background:var(--yellow);color:var(--ink);padding:21px;border-radius:50%;width:125px;height:125px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Fredoka;font-size:21px;line-height:1.12;box-shadow:0 8px 20px #153c4620}.little{display:flex;gap:14px;align-items:center;margin-top:32px;font-size:11px;color:var(--muted)}.little span:first-child{color:#bc681e;font-size:20px}.ribbon{background:var(--ink);color:#fff3d5;padding:20px 5%;display:flex;justify-content:center;gap:50px;font-family:Fredoka;font-size:18px}.ribbon i{font-style:normal;color:var(--yellow)}
+section{padding:95px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.section-head h2,h2{font-size:clamp(36px,4vw,54px);letter-spacing:-1.5px;margin-bottom:15px}.section-head p{max-width:350px;color:var(--muted);font-size:14px;margin-bottom:0}.books{display:grid;grid-template-columns:1fr 1fr;gap:25px}.book{border:1px solid #153c4617;border-radius:25px;overflow:hidden;background:#fff}.book-art{padding:36px;position:relative;display:grid;place-items:center;min-height:370px;background:#f5e4d6}.book:nth-child(2) .book-art{background:#d7ebef}.book-art>img{height:320px;width:auto;max-width:85%;object-fit:contain;transform:rotate(-5deg);box-shadow:8px 15px 22px #153c462b;border-radius:3px;transition:transform .4s}.book:nth-child(2) .book-art>img{transform:rotate(5deg)}.book:hover .book-art>img{transform:rotate(0) translateY(-6px)}.number{position:absolute;top:22px;left:22px;font-size:11px;letter-spacing:1px;font-weight:700;border-radius:30px;background:#ffffffc9;padding:6px 12px}.book-body{padding:30px}.book h3{font-size:32px;margin-bottom:14px}.book p{font-size:14px;color:var(--muted)}.meta{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:16px}.review-link{display:inline-block;font-size:12px;margin-top:17px;text-underline-offset:4px}.ku{margin-top:24px;border:1px dashed #153c4640;border-radius:18px;padding:22px 28px;display:flex;justify-content:space-between;gap:24px;align-items:center}.ku p{font-size:13px;margin-bottom:0;color:var(--muted)}.ku strong{color:var(--ink)}.ku a{font-size:13px;white-space:nowrap}.review-banner{text-align:center;max-width:620px;margin:38px auto 0}.review-banner p{font-size:14px;color:var(--muted)}
+.explore{background:#112e3a;color:#fffaf0;position:relative;overflow:hidden}.explore .eyebrow{color:var(--yellow)}.explore .section-head p{color:#bdd0d2}.explore h2 em{font-style:normal;color:var(--yellow)}.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.video{position:relative;border:1px solid #ffffff35;border-radius:20px;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:end;background:radial-gradient(circle at 70% 25%,#2e7180,#122a39 70%);text-decoration:none;padding:22px;isolation:isolate}.video:nth-child(3n+2){background:radial-gradient(circle at 70% 20%,#78592e,#172c3c 70%)}.video:before{content:'✧';position:absolute;font-size:230px;line-height:1;top:-10px;right:-20px;color:#ffd9852b;z-index:-1;transform:rotate(-12deg)}.video:hover .play{transform:scale(1.12)}.video small{font-size:10px;letter-spacing:2px;color:#fbd77c}.video strong{font-family:Fredoka;font-weight:500;font-size:29px;line-height:1.1;display:block;margin:10px 0}.video .play{position:absolute;top:22px;left:22px;border:1px solid #ffffff70;background:#ffffff15;border-radius:50%;height:43px;width:43px;display:grid;place-items:center;transition:transform .2s}.video span:last-child{font-size:11px;color:#cfdddd}.explore .buttons{justify-content:center;margin-top:36px}.explore .outline{border-color:#ffffff60;color:#fff}.explore-note{text-align:center;color:#b4cbce;font-size:12px;margin:20px 0 0}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.character{text-align:center}.character figure{margin:0 0 23px;height:250px;background:#f2ebde;border-radius:48% 48% 22px 22px;padding:20px;display:grid;place-items:center;overflow:hidden}.character:nth-child(2) figure{background:#f8edbd}.character:nth-child(3) figure{background:#dbefed}.character:nth-child(4) figure{background:#eee2f0}.character img{width:100%;height:210px;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s}.character:hover img{transform:translateY(-6px) rotate(3deg)}.character h3{font-size:27px;margin-bottom:8px}.character p{font-size:13px;color:var(--muted)}.story{background:#e7efdf}.story-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}.story-image{position:relative}.story-image img{width:100%;border-radius:24px;aspect-ratio:1;object-fit:cover}.story p{font-size:14px;color:#476359}.story blockquote{font-family:Fredoka;font-size:27px;line-height:1.3;margin:25px 0}.story .signature{font-size:12px;color:var(--ink)}.extras{display:grid;grid-template-columns:1fr 1fr;gap:25px}.extra{padding:35px;border-radius:23px;background:#f1e6fa}.extra:nth-child(2){background:#ffe9c0}.extra h3{font-size:30px}.extra p{font-size:14px}.downloads{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.download{border:1px solid #153c4620;border-radius:14px;padding:12px;text-decoration:none;background:#fff}.download img{height:180px;width:100%;object-fit:contain}.download span{display:block;text-align:center;font-size:12px;margin-top:10px}details{border-bottom:1px solid #153c4625;padding:20px 0}summary{cursor:pointer;font-weight:700}.world{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:25px}.world img{height:120px;width:100%;object-fit:contain}.world p{font-size:12px}.world strong{display:block;font-family:Fredoka;font-size:20px;margin:10px 0}.school-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:25px;font-size:13px}.all-social{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:22px}footer{background:var(--ink);color:#fffaf0;padding:55px 5%}footer .wrap{padding:0}footer p{color:#c5d5d4;font-size:12px;margin:22px 0 0}.footer-top{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-top h2{font-size:36px;max-width:430px}.footer-top .buttons{flex-shrink:0}
+@media(min-width:1000px){.video:nth-child(n+5){min-height:230px}.video-grid .video:last-child{grid-column:span 2}}@media(max-width:900px){.navlinks{gap:15px}.hero{min-height:auto}.hero-copy{padding:65px 7%}h1{font-size:58px}.hero-art{min-height:580px}.video-grid{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.story-grid{gap:30px}.ribbon{gap:25px;font-size:14px}.footer-top{align-items:start;flex-direction:column}}@media(max-width:650px){nav .nav-inner{min-height:68px}.brand{font-size:23px}.menu{display:block;background:none;border:1px solid #153c4630;border-radius:50px;padding:7px 13px;font-size:12px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:24px 7%;border-bottom:1px solid #153c4630;flex-direction:column;align-items:start}.navlinks.open{display:flex}.hero{display:flex;flex-direction:column}.hero-copy{padding:48px 7% 38px}h1{font-size:61px;letter-spacing:-2px}.hero-copy p{font-size:15px}.hero-art{height:410px;min-height:0;border-radius:60px 60px 0 0;margin:0 4%}.hero-art>img{height:410px}.hero-sticker{width:100px;height:100px;font-size:18px;bottom:22px;left:17px}.ribbon{gap:15px;padding:17px;font-size:12px;flex-wrap:wrap}.ribbon span:nth-child(3){display:none}section{padding:65px 0}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:20px}.books,.story-grid,.extras{grid-template-columns:1fr}.book-art{min-height:350px}.book-body{padding:25px}.ku{display:block;padding:22px}.ku a{display:block;margin-top:15px}.video{min-height:270px;padding:18px}.video strong{font-size:25px}.video-grid{gap:12px}.character figure{height:190px;padding:12px}.character img{height:165px}.team-grid{gap:22px 12px}.story-grid{gap:32px}.downloads{grid-template-columns:repeat(2,1fr)}.world{grid-template-columns:repeat(2,1fr)}.footer-top h2{font-size:33px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{transition:none!important}}
+/* Ajustes de la segunda revisión: anchura real del texto y colores originales. */
+.hero{width:90%;max-width:1220px;min-height:610px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;padding:42px 0 48px;overflow:visible}
+.hero-copy{padding:20px 0;min-width:0}.hero-copy h1{font-size:clamp(44px,4.7vw,64px);letter-spacing:-2px;line-height:1.08;max-width:560px}.hero-copy h1 br{display:none}.hero-copy h1 em{display:block;margin-top:8px}.hero-copy p{max-width:450px}.hero-art{height:510px;min-height:0;border-radius:110px 24px 24px 24px;overflow:visible}.hero-art>img{height:100%;border-radius:inherit;object-position:center}.hero-sticker{left:-20px;bottom:24px;width:110px;height:110px;font-size:19px}
+.character img{mix-blend-mode:normal;filter:none}.character figure{background:#fff!important;border:1px solid #153c4610}.story-image>img{border-radius:50%;aspect-ratio:1;object-fit:cover}.all-social{margin-top:28px}.all-social summary{font-size:12px;color:#c5d5d4;font-weight:400}.all-social details{border:0;padding:0}.secondary-social{display:flex;flex-wrap:wrap;gap:20px;padding-top:16px;font-size:12px}
+@media(max-width:900px){.hero{gap:25px}.hero-copy h1{font-size:48px}.hero-art{height:460px}.hero-copy .buttons{gap:10px}}
+@media(max-width:650px){.hero{width:86%;display:flex;padding:20px 0 32px;gap:20px}.hero-copy{padding:15px 0 0}.hero-copy h1{font-size:46px;letter-spacing:-1.5px}.hero-art{height:330px;width:100%;margin:0;border-radius:55px 18px 18px 18px}.hero-art>img{height:100%}.hero-sticker{left:-12px;bottom:15px;width:90px;height:90px;font-size:16px}}
+/* Restaurar las separaciones del titular sin desbordar su columna. */
+.hero-copy h1{font-size:clamp(38px,3.8vw,52px);overflow-wrap:normal;letter-spacing:-1.2px;max-width:100%}.hero-copy h1 br{display:block}.hero-copy h1 em{margin-top:0}.hero-copy{overflow-wrap:break-word}
+@media(max-width:650px){.hero-copy h1{font-size:42px}}
+</style>
 </head>
 <body>
-
-<div id="particles"></div>
-
-<!-- NAV -->
-<nav>
-  <a href="#" class="logo">
-    <img src="portada.png" alt="Valle Azul">
-    <span class="logo-t">Imaginar<span>Juntos</span></span>
-  </a>
-  <ul class="nav-l">
-    <li><a href="#historia">La historia</a></li>
-    <li><a href="#libro">El libro</a></li>
-    <li><a href="#personajes">Personajes</a></li>
-    <li><a href="#colorear">🎨 Colorear</a></li>
-    <li><a href="#autor">El autor</a></li>
-    <li><a href="#pueblo">El pueblo</a></li>
-    <li><a href="#colegios">Colegios</a></li>
-    <li><a href="#redes">Redes</a></li>
-  </ul>
-  <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/" target="_blank" rel="noopener" class="nav-cta">🛒 Comprar</a>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hglow"></div>
-  <div class="hdrops" id="heroDrops"></div>
-  <div class="hero-text">
-    <div class="badge">✨ Disponible en Amazon</div>
-    <h1 class="htitle">Valle Azul<span class="sub">El secreto del río</span></h1>
-    <p class="hauthor">por Rafa Mantas — con la imaginación de Ángel Mantas</p>
-    <p class="hdesc">Un pueblo donde el sol se pone verde lima, el río llueve hacia arriba y sabe a limón... y dos hermanos que no piensan quedarse de brazos cruzados.<br><br>Una aventura de misterio y humor para lectores de <strong style="color:var(--dorado)">6 a 10 años</strong>.</p>
-    <div class="hbtns">
-      <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/" target="_blank" rel="noopener" class="btn-p">🛒 Comprar en Amazon</a>
-      <a href="#historia" class="btn-g">🌊 Conoce la historia</a>
-    </div>
-  </div>
-  <div class="hbook">
-    <img src="portada.png" alt="Portada Valle Azul: El secreto del río">
-  </div>
-</section>
-
-<div class="wdiv">
-  <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="70">
-    <path d="M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z" fill="#FFFCF5"/>
-  </svg>
-</div>
-
-<!-- HISTORIA -->
-<section id="historia">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">El origen</span>
-      <h2 class="stitle">¿Cómo nació Valle Azul?</h2>
-      <p class="sdesc">Una propuesta hecha casi de broma se convirtió en el proyecto más bonito que hemos vivido juntos.</p>
-    </div>
-    <div class="hist-grid">
-      <div class="hcard fi">
-        <img src="autores.png" alt="Rafa y Ángel Mantas" class="hcard-aut">
-        <h3>La idea del libro</h3>
-        <p>Ángel es un niño con la cabeza llena de mundos. Le compramos series de libros, colecciones de aventuras... nada lograba engancharlo del todo. Hasta que un día su padre Rafa le propuso: <em>"¿Y si hacemos tú y yo nuestro propio libro?"</em></p>
-        <p>Lo tomó completamente en serio. Puso los personajes, el pueblo, los misterios. Y así nació Valle Azul.</p>
-        <p>Hoy es un libro de verdad, con ilustraciones propias, que se vende en Amazon. Y lo más importante: <strong style="color:var(--dorado)">Ángel ahora quiere leer. Y escribir. Y contar historias.</strong></p>
-      </div>
-      <div class="htext fi">
-        <h2>Un niño de <em>8 años</em> que prefería cualquier cosa antes que abrir un libro...</h2>
-        <p>Ángel Mantas tiene ocho años y una imaginación desbordante. Pero los libros no eran lo suyo. Su padre Rafa lanzó la pregunta casi como un juego:</p>
-        <div class="qbox">
-          Papá, que el pueblo tenga cosas raras que nadie puede explicar. Y un río con secretos. Y una perrita como la nuestra.
-          <span class="qattr">— Ángel, 8 años, durante la creación del libro</span>
-        </div>
-        <p>Lo que empezó como juego se convirtió en algo serio. Juntos construyeron el mundo de <strong>Valle Azul</strong> — sus calles, sus personajes, sus misterios. Discutieron si el sol podía ponerse verde lima (spoiler: sí puede). Revisaron bocetos. Eligieron cada ilustración.</p>
-        <p>El resultado: <strong>120 páginas ilustradas a color</strong>. Después, el cole de Ángel pidió que lo presentara. Se plantó ante <strong>más de 100 compañeros</strong> y lo contó todo. Dos colegios más ya han pedido visita.</p>
-        <div class="boceto-box">
-          <h4>✏️ Los primeros bocetos — de la mano de Ángel</h4>
-          <img src="boceto_mano.jpg" alt="Boceto original dibujado a mano por Ángel">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EL LIBRO -->
-<section id="libro">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">El libro</span>
-      <h2 class="stitle">Valle Azul: El secreto del río</h2>
-      <p class="sdesc">120 páginas ilustradas a color. Misterio, humor y decisiones valientes para lectores de 6 a 10 años.</p>
-    </div>
-    <div class="libro-lay">
-      <div class="lbook-sticky fi">
-        <div class="portada-w"><img src="portada.png" alt="Portada Valle Azul"></div>
-        <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/" target="_blank" rel="noopener" class="amzbtn">🛒 Comprar en Amazon</a>
-      </div>
-      <div class="linfo fi">
-        <h3>📖 La historia</h3>
-        <p>En <strong>Valle Azul</strong> todo parece normal: el pan huele a pan, la escuela parece una escuela... pero de vez en cuando pasan cosas curiosas. No peligrosas. Solo de esas que te hacen mirar dos veces y luego mirar atrás, por si acaso.</p>
-
-        <div class="ilgrid">
-          <div class="ili full">
-            <img src="ilus_familia.png" alt="La familia llega a Valle Azul">
-          </div>
-          <div class="ili">
-            <img src="ilus_sol_verde.png" alt="El sol verde lima en el bosque">
-          </div>
-          <div class="ili">
-            <img src="ilus_rio_gotas.png" alt="El río mágico con gotas de colores">
-          </div>
-        </div>
-        <p class="ic">Cuando el sol se pone verde lima y el agua sube en vez de bajar... algo está pasando en Valle Azul</p>
-
-        <p><strong>Álex</strong> y su hermano <strong>Leo</strong> acaban de mudarse a Valle Azul. Un sábado sin deberes y con el bosque al fondo se convierte en el escenario de la aventura más extraña de sus vidas.</p>
-
-        <div class="rar">
-          <h4>🌀 Cosas raras que pasan en Valle Azul...</h4>
-          <ul>
-            <li>Sillas que amanecen en círculos perfectos sin que nadie las toque</li>
-            <li>Gallinas que ponen huevos con forma de corazón</li>
-            <li>Relojes que van al revés solo los martes</li>
-            <li>El sol que se pone verde lima como una gominola gigante</li>
-            <li>Un río que llueve hacia arriba y sabe a limón y fresa</li>
-            <li>Agua que de repente se vuelve elástica y hace ¡boing!</li>
-          </ul>
-        </div>
-
-        <div class="misterio-box">
-          <h4>🌫️ Y en Valle Azul también se cruzan con...</h4>
-          <div class="misterio-personajes">
-            <div class="mp-item">
-              <img src="ermitano.png" alt="El ermitaño" class="mp-img">
-              <div class="mp-info">
-                <h5>El Ermitaño</h5>
-                <p>"Cuando el río habla, es mejor escuchar con los pies quietos y la boca cerrada."</p>
-              </div>
-            </div>
-            <div class="mp-item">
-              <img src="lapiz.png" alt="El chico del lápiz" class="mp-img">
-              <div class="mp-info">
-                <h5>L. — El compañero de clase</h5>
-                <p>Garabatea en su cuaderno sin mirar a nadie, como si estuviera en una clase distinta a la de los demás. Lleva un lápiz de madera oscura que trata como un tesoro. Era de su padre.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PERSONAJES -->
-<section id="personajes">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">Los protagonistas</span>
-      <h2 class="stitle">Conoce al equipo</h2>
-      <p class="sdesc">Cuatro personajes muy distintos con una cosa en común: cuando el río empieza a hacer cosas raras, no se quedan quietos.</p>
-    </div>
-
-    <div class="pj-main fi">
-      <div class="pjcard c1">
-        <div class="pjimg"><img src="personaje_alex.png" alt="Álex"></div>
-        <div class="pjbody">
-          <h3>Álex</h3>
-          <span class="pjrole">8 años · El observador</span>
-          <p>Piensa antes de hablar. Lleva un colgante azul que nunca se quita. Más valiente de lo que parece cuando las cosas se ponen raras.</p>
-          <span class="pjtag">🔵 El colgante azul</span>
-        </div>
-      </div>
-      <div class="pjcard c2">
-        <div class="pjimg"><img src="personaje_leo.png" alt="Leo"></div>
-        <div class="pjbody">
-          <h3>Leo</h3>
-          <span class="pjrole">6 años · El impulsivo</span>
-          <p>Nunca se queda quieto. Colecciona tesoros en los bolsillos y lleva una pulsera azul trenzada hecha por su hermano Álex.</p>
-          <span class="pjtag">🟡 La pulsera trenzada</span>
-        </div>
-      </div>
-      <div class="pjcard c3">
-        <div class="pjimg"><img src="personaje_nube.png" alt="Nube"></div>
-        <div class="pjbody">
-          <h3>Nube</h3>
-          <span class="pjrole">Exploradora oficial</span>
-          <p>Perrita blanca con pañuelo azul. Siempre la primera en notar que algo no va bien. Nadie le discute una decisión de mando.</p>
-          <span class="pjtag">🐶 Detectora de misterios</span>
-        </div>
-      </div>
-      <div class="pjcard c4">
-        <div class="pjimg"><img src="personaje_pik.png" alt="Pik"></div>
-        <div class="pjbody">
-          <h3>Pik</h3>
-          <span class="pjrole">Conejo de trapo · El tesorero</span>
-          <p>Un ojo de botón, oreja rota y cara de saber más de lo que muestra. No habla... pero siempre está cuando más se le necesita.</p>
-          <span class="pjtag">🧸 Guardián de secretos</span>
-        </div>
-      </div>
-    </div>
-
-    <h3 style="font-size:1.25rem;color:var(--azul-n);margin-bottom:18px;" class="fi">👨‍👩‍👦 La familia</h3>
-    <div class="familia-row fi">
-      <div class="fam-card">
-        <img src="papa.png" alt="El padre" class="fam-img">
-        <div class="fam-info">
-          <h3>El padre</h3>
-          <span class="fam-role">El que no se entera de nada</span>
-          <p>Fue él quien eligió Valle Azul para mudarse. "Un pueblo tranquilo", dijo. Hasta ahora no ha notado nada raro. Nada de nada. Absolutamente nada.</p>
-        </div>
-      </div>
-      <div class="fam-card">
-        <img src="mama.png" alt="La madre" class="fam-img">
-        <div class="fam-info">
-          <h3>La madre</h3>
-          <span class="fam-role">La que lo sabe todo</span>
-          <p>Aparece en la puerta con los brazos cruzados. Huele a barro a kilómetros. Se va agitando la cabeza "como si estuviera cansada del universo".</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="video-box fi">
-      <div class="vbox-text">
-        <h3>🎬 Los personajes cobran vida</h3>
-        <p>Además de las ilustraciones del libro, los personajes de Valle Azul tienen sus propias versiones animadas. Aquí un vistazo a cómo se mueven Álex, Leo, Nube y Pik.</p>
-      </div>
-      <div class="vwrap">
-        <video autoplay loop muted playsinline>
-          <source src="personajes.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COLOREAR -->
-<section id="colorear">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">Descargables gratuitos</span>
-      <h2 class="stitle">🎨 ¡Píntalo tú!</h2>
-      <p class="sdesc">Cuatro láminas del libro para imprimir y colorear. Gratis para casa o para el cole.</p>
-    </div>
-    <div class="color-grid fi" style="grid-template-columns:repeat(4,1fr);max-width:960px;">
-      <div class="color-card">
-        <div style="border-radius:16px 16px 0 0;overflow:hidden;line-height:0;"><img src="Imagen1.png" alt="Lámina para colorear 1" style="width:100%;height:auto;display:block;"></div>
-        <div class="color-card-body" style="padding:14px 14px 18px;">
-          <a href="Imagen1.pdf" target="_blank" rel="noopener" class="color-dl" style="width:100%;justify-content:center;">📥 Descargar</a>
-        </div>
-      </div>
-      <div class="color-card">
-        <div style="border-radius:16px 16px 0 0;overflow:hidden;line-height:0;"><img src="Imagen2.png" alt="Lámina para colorear 2" style="width:100%;height:auto;display:block;"></div>
-        <div class="color-card-body" style="padding:14px 14px 18px;">
-          <a href="Imagen2.pdf" target="_blank" rel="noopener" class="color-dl" style="width:100%;justify-content:center;">📥 Descargar</a>
-        </div>
-      </div>
-      <div class="color-card">
-        <div style="border-radius:16px 16px 0 0;overflow:hidden;line-height:0;"><img src="Imagen3.png" alt="Lámina para colorear 3" style="width:100%;height:auto;display:block;"></div>
-        <div class="color-card-body" style="padding:14px 14px 18px;">
-          <a href="Imagen3.pdf" target="_blank" rel="noopener" class="color-dl" style="width:100%;justify-content:center;">📥 Descargar</a>
-        </div>
-      </div>
-      <div class="color-card">
-        <div style="border-radius:16px 16px 0 0;overflow:hidden;line-height:0;"><img src="Imagen4.png" alt="Lámina para colorear 4" style="width:100%;height:auto;display:block;"></div>
-        <div class="color-card-body" style="padding:14px 14px 18px;">
-          <a href="Imagen4.pdf" target="_blank" rel="noopener" class="color-dl" style="width:100%;justify-content:center;">📥 Descargar</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AUTOR -->
-<section id="autor">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">Sobre el autor</span>
-      <h2 class="stitle">Una historia creada en familia</h2>
-    </div>
-    <div class="autor-lay">
-      <div class="fi">
-        <img src="imaginacion.jpg" alt="La imaginación detrás de Valle Azul" class="autor-img">
-      </div>
-      <div class="atext fi">
-        <h2>La idea original surgió de <em>un niño</em> que escribió la historia que a él le habría gustado leer</h2>
-        <p><strong>Valle Azul</strong> nació de la imaginación de Ángel Mantas, un niño al que le encanta inventar historias, crear personajes y explorar mundos mágicos.</p>
-        <p><em>El secreto del río</em> es su primera gran aventura: una historia llena de misterio, amistad y pequeños detalles que solo surgen cuando la imaginación va por delante de las normas.</p>
-        <p>Su padre, <strong>Rafa Mantas</strong>, le ayudó a transformar esa aventura en un libro, acompañándolo en el proceso sin perder la mirada infantil que hace especial esta historia.</p>
-        <p>Juntos disfrutan creando relatos pensados para leer en familia y despertar la imaginación de pequeños y mayores. <strong>Esta es solo la primera aventura de muchas más que están por venir.</strong></p>
-        <div class="abadges">
-          <div class="abadge">
-            <span class="em">✍️</span>
-            <div><strong>Rafa Mantas</strong><span>Escritura y desarrollo</span></div>
-          </div>
-          <div class="abadge">
-            <span class="em">💡</span>
-            <div><strong>Ángel Mantas</strong><span>La imaginación detrás de todo</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PUEBLO -->
-<section id="pueblo">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">El mundo de Valle Azul</span>
-      <h2 class="stitle">¿Con quién se cruzan Álex y Leo?</h2>
-      <p class="sdesc">El pueblo tiene su propia gente. Y el cole también. Cada uno con su carácter, su secreto y su manera de ver lo que está pasando.</p>
-    </div>
-
-    <div class="pueblo-tabs fi">
-      <button class="ptab active" onclick="showGroup('clase')">🏫 Compañeros de clase</button>
-      <button class="ptab" onclick="showGroup('pueblo')">🏘️ Vecinos del pueblo</button>
-    </div>
-
-    <div id="g-clase" class="pueblo-group pg-clase active fi">
-      <div class="pc">
-        <div class="pc-img"><img src="comp_rizado.png" alt="Rubén"></div>
-        <h4>Rubén</h4>
-        <p>No para de mover la pierna debajo del pupitre. Su mesa parece una lavadora en centrifugado.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="comp_trenzas.png" alt="Clara"></div>
-        <h4>Clara</h4>
-        <p>Trenza y sonrisa fácil. La única capaz de hablar con todos sin discutir con nadie.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="comp_gafas.png" alt="Mateo"></div>
-        <h4>Mateo</h4>
-        <p>Duerme con la cabeza dentro de la mochila. Resopla como si el esfuerzo de escuchar fuera deporte olímpico.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="comp_pelirroja.png" alt="Nora"></div>
-        <h4>Nora</h4>
-        <p>Levanta la mano cada dos minutos, aunque nadie hubiera preguntado nada.</p>
-      </div>
-    </div>
-
-    <div id="g-pueblo" class="pueblo-group pg-pueblo fi">
-      <div class="pc">
-        <div class="pc-img"><img src="panadero.png" alt="El panadero"></div>
-        <h4>El panadero</h4>
-        <p>Hace el mejor pan del pueblo. Dice que el secreto es el agua. Nadie le pregunta de dónde la saca.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="kioskero.png" alt="El kioskero"></div>
-        <h4>El kioskero</h4>
-        <p>Lo sabe todo de todos. Lee cuatro periódicos al día buscando algo que explique lo que pasa en el pueblo.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="profesora.png" alt="La profesora"></div>
-        <h4>La profesora</h4>
-        <p>Tiene respuesta para todo. Excepto para lo del sol verde. Eso lo ha apuntado en un cuaderno aparte.</p>
-      </div>
-      <div class="pc">
-        <div class="pc-img"><img src="vecina.png" alt="La vecina"></div>
-        <h4>La vecina</h4>
-        <p>Siempre con los rulos puestos y la regadera en la mano. Asegura que sus plantas crecen el doble desde que llegaron los nuevos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COLEGIOS -->
-<section id="colegios">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">En los colegios</span>
-      <h2 class="stitle">Ángel llevó el libro al cole</h2>
-      <p class="sdesc">Y lo que empezó con una presentación se ha convertido en algo que llega a más niños cada semana.</p>
-    </div>
-    <div class="stats fi">
-      <div class="scard">
-        <div class="snum">+100</div>
-        <h4>Niños en la primera presentación</h4>
-        <p>Ángel se plantó ante todo su colegio y lo contó todo. Con marcapáginas de regalo y mucho desparpajo.</p>
-      </div>
-      <div class="scard">
-        <div class="snum">3</div>
-        <h4>Colegios que han pedido visita</h4>
-        <p>Después del primero, otros dos colegios han pedido que Ángel vaya también a presentarlo.</p>
-      </div>
-      <div class="scard">
-        <div class="snum">🔖</div>
-        <h4>Marcapáginas con QR</h4>
-        <p>Con la portada del libro y un código QR directo a Amazon. Si estás aquí por uno, ¡bienvenido!</p>
-      </div>
-    </div>
-    <h3 style="text-align:center;font-size:1.3rem;color:var(--azul-n);margin-bottom:22px;" class="fi">📱 Lo que está llegando a las redes</h3>
-    <div class="social-grid fi">
-      <div class="soccard">
-        <div class="soch">
-          <div class="sicn sig">📸</div>
-          <div><div class="splatf">Instagram · 14.4k seguidores</div><div class="shandle">Belén Argaya @belen_argaya_lij</div></div>
-        </div>
-        <p>Escritora de libros infantiles con más de 14.000 seguidores. Hizo un reel con Valle Azul que está llegando a muchas familias. Y hay 2-3 más en camino.</p>
-        <a href="https://www.instagram.com/p/DUc9tXJjDa7/?hl=es" target="_blank" rel="noopener" class="slink">Ver reel →</a>
-      </div>
-      <div class="soccard">
-        <div class="soch">
-          <div class="sicn sig">🏫</div>
-          <div><div class="splatf">Instagram del colegio · @fesdlinares</div><div class="shandle">FESD Linares</div></div>
-        </div>
-        <p>El propio colegio publicó la presentación de Ángel en sus redes: "Nuestro alumno de 3º de Primaria Ángel Mantas ha presentado su libro Valle Azul..."</p>
-        <a href="https://www.instagram.com/p/DUGP9ZOAl4U/?hl=es" target="_blank" rel="noopener" class="slink">Ver publicación →</a>
-      </div>
-      <div class="soccard">
-        <div class="soch">
-          <div class="sicn sig">🏫</div>
-          <div><div class="splatf">Instagram del colegio · @salesianoslin</div><div class="shandle">Salesianos Linares</div></div>
-        </div>
-        <p>Salesianos Linares compartió la visita de Ángel con su libro Valle Azul.</p>
-        <a href="https://www.instagram.com/p/DXed73ZjXN7/" target="_blank" rel="noopener" class="slink">Ver publicación →</a>
-      </div>
-      <div class="soccard">
-        <div class="soch">
-          <div class="sicn sig">🏫</div>
-          <div><div class="splatf">Instagram del colegio · @sagradocorazonlinares</div><div class="shandle">Sagrado Corazón Linares</div></div>
-        </div>
-        <p>Sagrado Corazón Linares también publicó la presentación de Valle Azul en sus redes.</p>
-        <a href="https://www.instagram.com/p/DXucqHXDbtR/" target="_blank" rel="noopener" class="slink">Ver publicación →</a>
-      </div>      
-    </div>
-  </div>
-</section>
-
-<!-- COMPRAR -->
-<section id="comprar">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">Consíguelo</span>
-      <h2 class="stitle">Llévate la aventura a casa</h2>
-    </div>
-    <div class="amzhero fi">
-      <h2>📦 Disponible en Amazon</h2>
-      <div class="ldatos">
-        <span class="dato">📚 120 páginas</span>
-        <span class="dato">🎨 Ilustrado a color</span>
-        <span class="dato">👦 6–10 años</span>
-        <span class="dato">📖 Tapa blanda</span>
-        <span class="dato">📱 Kindle</span>
-      </div>
-      <p>Un libro de papel de verdad. Para leer solo, en familia o en el cole. También disponible en <strong>Kindle</strong> — y si tienes <strong>Kindle Unlimited, los primeros 2 meses son gratis</strong> y puedes leerlo sin coste.</p>
-      <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/" target="_blank" rel="noopener" class="amzbig">🛒 Comprar Valle Azul en Amazon</a>
-    </div>
-
-    <div style="max-width:720px;margin:20px auto 0;background:linear-gradient(135deg,#EBF4FF,#F0EAFF);border-radius:18px;padding:28px 32px;border:2px solid rgba(59,158,232,0.2);text-align:center;" class="fi">
-      <p style="font-size:1.5rem;margin-bottom:8px;">⭐⭐⭐⭐⭐</p>
-      <h4 style="font-family:'Baloo 2',cursive;font-size:1.1rem;color:var(--azul-n);margin-bottom:10px;">¿Ya has leído Valle Azul?</h4>
-      <p style="font-size:.95rem;color:#4a6a88;line-height:1.7;margin-bottom:18px;">Una reseña en Amazon nos ayuda muchísimo a que más familias encuentren el libro. Solo lleva dos minutos y significa mucho para nosotros.</p>
-      <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/#customerReviews" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--azul);color:white;font-family:'Baloo 2',cursive;font-weight:800;font-size:.95rem;padding:12px 26px;border-radius:50px;text-decoration:none;box-shadow:0 6px 20px rgba(59,158,232,.3);">✍️ Dejar reseña en Amazon</a>
-    </div>
-    <div class="mpstrip fi">
-      <span class="mpico">🔖</span>
-      <div>
-        <h4>¿Has llegado aquí por un marcapáginas?</h4>
-        <p>Si escaneaste el QR de un marcapáginas de Valle Azul, ¡bienvenido! Los regalamos en las presentaciones escolares. Arriba tienes el enlace directo al libro en Amazon.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REDES -->
-<section id="redes">
-  <div class="wrap">
-    <div class="sh fi">
-      <span class="stag">Síguenos</span>
-      <h2 class="stitle">Únete a la aventura</h2>
-      <p class="sdesc">Novedades del proyecto, personajes animados, viajes en el tiempo y todo lo que viene en Valle Azul.</p>
-    </div>
-    <div class="rg fi">
-      <a href="https://instagram.com/imaginar.juntos" target="_blank" rel="noopener" class="rc rig">
-        <span class="ri">📸</span>
-        <h3>Instagram</h3>
-        <p>Fotos, reels y novedades del proyecto.</p>
-        <span class="rh">@imaginar.juntos</span>
-      </a>
-      <a href="https://tiktok.com/@imaginar.juntos" target="_blank" rel="noopener" class="rc rtt">
-        <span class="ri">🎬</span>
-        <h3>TikTok</h3>
-        <p>Vídeos de los personajes y el mundo de Valle Azul.</p>
-        <span class="rh">@imaginar.juntos</span>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61574265373185" target="_blank" rel="noopener" class="rc rfb">
-        <span class="ri">👍</span>
-        <h3>Facebook</h3>
-        <p>Comparte la aventura con tu familia y amigos.</p>
-        <span class="rh">Imaginar Juntos</span>
-      </a>
-    </div>
-    <div class="rg2 fi">
-      <a href="https://threads.net/@imaginar.juntos" target="_blank" rel="noopener" class="rc rth">
-        <span class="ri">🧵</span>
-        <h3>Threads</h3>
-        <p>Reflexiones, curiosidades y el día a día del proyecto.</p>
-        <span class="rh">@imaginar.juntos</span>
-      </a>
-      <a href="https://x.com/imaginarjuntos" target="_blank" rel="noopener" class="rc rx">
-        <span class="ri">𝕏</span>
-        <h3>X (Twitter)</h3>
-        <p>Noticias rápidas y momentos del proyecto en tiempo real.</p>
-        <span class="rh">@imaginarjuntos</span>
-      </a>
-    </div>
-
-    <div class="rg fi" style="grid-template-columns:1fr;max-width:320px;margin-top:14px;">
-      <a href="https://www.youtube.com/channel/UCmjDXeonhCS56CH6RiOk1UA" target="_blank" rel="noopener" class="rc ryt">
-        <span class="ri">▶️</span>
-        <h3>YouTube</h3>
-        <p>Ángel habla de libros, viaja en el tiempo con su avatar y cubre eventos como las Fiestas Ibero-Romanas de Linares-Cástulo.</p>
-        <span class="rh">Imaginar Juntos</span>
-      </a>
-    </div>
-
-    <p class="rnote">Todos los canales recién estrenados — sé de los primeros en seguir la aventura 🌊</p>
-  </div>
-</section>
-
-<footer>
-  <span class="flogo">Imaginar<span>Juntos</span></span>
-  <p>Un proyecto de <strong>Rafa Mantas</strong> con la imaginación de <strong>Ángel Mantas</strong> 💙</p>
-  <p style="margin-top:5px;"><strong>Valle Azul: El secreto del río</strong> — disponible en <a href="https://www.amazon.es/secreto-del-r%C3%ADo-Valle-Azul-ebook/dp/B0G6SCJR6P/" target="_blank">Amazon</a></p>
-  <p style="margin-top:14px;"><a href="https://imaginar-juntos.com">imaginar-juntos.com</a></p>
-</footer>
-
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><div class="nav-inner"><a class="brand" href="#inicio" aria-label="Imaginar Juntos, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>imaginar<b>juntos</b></span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menú</button><div class="navlinks" id="navlinks"><a href="#libros">Los libros</a><a href="#explora">Ángel Explora</a><a href="#personajes">Personajes</a><a href="#historia">Nuestra historia</a><a class="btn yellow" href="#libros">Elige tu aventura ↗</a></div></div></nav>
+<main id="contenido">
+<header class="hero" id="inicio"><div class="hero-copy"><span class="eyebrow">Un padre. Un hijo. Mucha imaginación.</span><h1>Las grandes<br>aventuras<br>empiezan con<br><em>un «¿y si…?»</em></h1><p>Dos libros, un pueblo lleno de secretos y un mundo de cosas por descubrir. Bienvenido a Imaginar Juntos.</p><div class="buttons"><a class="btn yellow" href="#libros">Descubre Valle Azul <span aria-hidden="true">↗</span></a><a class="btn outline" href="#explora">Conoce a Ángel Explora</a></div><div class="little"><span aria-hidden="true">✦</span><span>Historias para leer, imaginar y compartir en familia.</span></div></div><div class="hero-art"><img src="assets/escena-rio.png" alt="Álex, Leo, Nube y Pik junto al río de Valle Azul bajo un cielo de gotas de colores" fetchpriority="high"><div class="hero-sticker">¡La aventura<br>ya tiene<br>2 libros!</div></div></header>
+<div class="ribbon" aria-label="Descubre el proyecto"><span><i>✦</i> Misterio y humor</span><span><i>✦</i> Imaginado en familia</span><span><i>✦</i> Curiosidad sin límites</span><span><i>✦</i> Mucho por descubrir</span></div>
+<section id="libros"><div class="wrap"><div class="section-head"><div><span class="eyebrow">La colección Valle Azul</span><h2>Un pueblo normal.<br>Bueno… casi.</h2></div><p>Álex, Leo, Nube y Pik no se quedan quietos cuando pasan cosas raras. Elige por dónde empieza vuestra aventura.</p></div><div class="books">
+<article class="book"><div class="book-art"><span class="number">AVENTURA 01</span><img src="assets/libro-1.jpg" alt="Portada de Valle Azul: El secreto del río" loading="lazy"></div><div class="book-body"><div class="meta">145 páginas · Ilustrado a color · Desde 6 años</div><h3>El secreto del río</h3><p>Un río que se comporta de forma extraña, gotas de colores y un lápiz capaz de alterar la realidad. ¿Y si un dibujo pudiera cambiarlo todo?</p><div class="buttons"><a class="btn" href="https://www.amazon.es/dp/B0G6MGGYQ8" target="_blank" rel="noopener">Comprar en tapa blanda ↗</a><a class="btn outline" href="https://www.amazon.es/dp/B0G6SCJR6P" target="_blank" rel="noopener">Leer en Kindle ↗</a></div><a class="review-link" href="https://www.amazon.es/review/create-review?asin=B0G6MGGYQ8" target="_blank" rel="noopener">¿Ya lo habéis leído? Dejad vuestra reseña ↗</a></div></article>
+<article class="book"><div class="book-art"><span class="number">AVENTURA 02 · LA HISTORIA CONTINÚA</span><img src="assets/libro-2.jpg" alt="Portada de Valle Azul: El secreto del caos" loading="lazy"></div><div class="book-body"><div class="meta">180 páginas · Ilustrado a color · De 6 a 11 años</div><h3>El secreto del caos</h3><p>Bancos que andan, una fuente que echa sopa y una criatura que cambia de forma sin control. En Valle Azul, el caos tiene mucha imaginación.</p><div class="buttons"><a class="btn" href="https://www.amazon.es/dp/B0HN6MLJQR" target="_blank" rel="noopener">Comprar en tapa blanda ↗</a><a class="btn outline" href="https://www.amazon.es/dp/B0HN58DQNB" target="_blank" rel="noopener">Leer en Kindle ↗</a></div><a class="review-link" href="https://www.amazon.es/review/create-review?asin=B0HN6MLJQR" target="_blank" rel="noopener">¿Ya lo habéis leído? Dejad vuestra reseña ↗</a></div></article>
+</div><aside class="ku"><p><strong>¿Nuevo en Kindle Unlimited?</strong><br>Consulta si tu cuenta tiene una prueba gratuita disponible. La duración y las condiciones dependen de Amazon. Al finalizar, la suscripción se renueva automáticamente salvo cancelación.</p><a href="https://www.amazon.es/kindle-dbs/hz/signup" target="_blank" rel="noopener">Consultar oferta en Amazon ↗</a></aside><div class="review-banner"><h3>Tu opinión también forma parte de esta historia.</h3><p>Una reseña sincera en Amazon nos ayuda muchísimo a que otras familias descubran Valle Azul. Gracias por acompañarnos. 💙</p></div></div></section>
+<section class="explore" id="explora"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Ángel Explora · Imaginar también es aprender</span><h2>Una pregunta.<br><em>Mil descubrimientos.</em></h2></div><p>Historia, ciencia, arte y lugares increíbles. Acompaña a Ángel en sus exploraciones y sigue descubriendo en TikTok.</p></div><div class="video-grid" id="videos"></div><div class="buttons"><a class="btn yellow" href="https://www.tiktok.com/@imaginar.juntos" target="_blank" rel="noopener">Descubre más en TikTok ↗</a><a class="btn outline" href="https://www.instagram.com/imaginar.juntos/" target="_blank" rel="noopener">También en Instagram ↗</a></div><p class="explore-note">Cada tarjeta abre el vídeo en TikTok.</p></div></section>
+<section id="personajes"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Los protagonistas de Valle Azul</span><h2>Un equipo poco corriente.</h2></div><p>Dos hermanos muy distintos, una perrita que huele el misterio y un conejo que sabe guardar secretos.</p></div><div class="team-grid">
+<article class="character"><figure><img src="assets/alex.png" alt="Álex con su colgante azul y camiseta de rayas" loading="lazy"></figure><h3>Álex</h3><p>Piensa antes de hablar.<br>Y es más valiente de lo que cree.</p></article>
+<article class="character"><figure><img src="assets/leo.png" alt="Leo saltando con los brazos abiertos" loading="lazy"></figure><h3>Leo</h3><p>Primero se lanza.<br>Las preguntas vienen después.</p></article>
+<article class="character"><figure><img src="assets/nube.png" alt="Nube, la perrita blanca de pañuelo azul" loading="lazy"></figure><h3>Nube</h3><p>Pequeña, blanca y experta<br>en olfatear misterios.</p></article>
+<article class="character"><figure><img src="assets/pik.png" alt="Pik, el conejo de trapo con un ojo de botón" loading="lazy"></figure><h3>Pik</h3><p>No dice una palabra.<br>Pero siempre está ahí.</p></article>
+</div><details><summary>Conoce también a la familia y al pueblo</summary><div class="world" id="world"></div></details><details><summary>Los personajes cobran vida</summary><p>Una animación del equipo de Valle Azul.</p><video controls preload="none" playsinline style="width:min(100%,650px);border-radius:18px" src="assets/personajes.mp4"></video></details></div></section>
+<section class="story" id="historia"><div class="wrap story-grid"><div class="story-image"><img src="assets/autores.png" alt="Rafa y Ángel, creadores de Imaginar Juntos" loading="lazy"></div><div><span class="eyebrow">La aventura que empezó en casa</span><h2>«¿Y si hacemos<br>nuestro propio libro?»</h2><p>Ángel tenía ocho años y una cabeza llena de mundos. Su padre, Rafa, le propuso convertir uno de ellos en un libro. Ángel puso los personajes, los misterios y la imaginación. Rafa le ayudó a dar forma a la historia.</p><blockquote>De una idea compartida a dos aventuras de verdad.</blockquote><p>Hoy, con nueve años, Ángel ya ha imaginado dos libros de Valle Azul. Y la curiosidad sigue creciendo con los vídeos de Ángel Explora.</p><p class="signature"><strong>Rafa Mantas</strong> · Escritura y desarrollo<br><strong>Ángel Mantas</strong> · La imaginación detrás de todo</p><details><summary>Todo empezó con un dibujo</summary><img src="assets/boceto_mano.jpg" alt="Uno de los primeros bocetos dibujados a mano por Ángel" loading="lazy" style="margin-top:20px;border-radius:15px"></details></div></div></section>
+<section id="familias"><div class="wrap"><div class="section-head"><div><span class="eyebrow">La imaginación se comparte</span><h2>Más allá de las páginas.</h2></div></div><div class="extras"><article class="extra"><span class="eyebrow">Para casa y para el cole</span><h3>Ahora te toca<br>poner los colores.</h3><p>Cuatro láminas gratuitas de Valle Azul para imprimir, colorear e inventar vuestra propia versión.</p><a class="btn outline" href="#descargables">Ver las láminas ↓</a></article><article class="extra"><span class="eyebrow">Valle Azul en los colegios</span><h3>Una historia que<br>inspira otras historias.</h3><p>Ángel compartió el proyecto ante más de cien compañeros en su primera presentación. Su aventura también ha pasado por colegios de Linares.</p><a class="btn outline" href="#colegios">Ver las presentaciones ↓</a></article></div><div id="descargables" class="downloads"></div><div id="colegios" style="padding-top:55px"><h3 style="font-size:30px">Del libro al cole.</h3><p>Así compartieron los colegios sus encuentros con Valle Azul.</p><div class="school-links"><a href="https://www.instagram.com/p/DUGP9ZOAl4U/" target="_blank" rel="noopener">FESD Linares ↗</a><a href="https://www.instagram.com/p/DXed73ZjXN7/" target="_blank" rel="noopener">Salesianos Linares ↗</a><a href="https://www.instagram.com/p/DXucqHXDbtR/" target="_blank" rel="noopener">Sagrado Corazón Linares ↗</a><a href="https://www.instagram.com/p/DUc9tXJjDa7/" target="_blank" rel="noopener">Valle Azul con Belén Argaya ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-top"><div><span class="eyebrow" style="color:var(--yellow)">Esto solo acaba de empezar</span><h2>¿Seguimos imaginando juntos?</h2></div><div class="buttons"><a class="btn yellow" href="https://www.tiktok.com/@imaginar.juntos" target="_blank" rel="noopener">Síguenos en TikTok ↗</a><a class="btn outline" style="border-color:#ffffff70;color:#fff" href="https://www.instagram.com/imaginar.juntos/" target="_blank" rel="noopener">Instagram ↗</a></div></div><div class="all-social"><details><summary>También estamos en otros canales</summary><div class="secondary-social"><a href="https://www.youtube.com/channel/UCmjDXeonhCS56CH6RiOk1UA" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.facebook.com/profile.php?id=61574265373185" target="_blank" rel="noopener">Facebook ↗</a><a href="https://threads.net/@imaginar.juntos" target="_blank" rel="noopener">Threads ↗</a><a href="https://x.com/imaginarjuntos" target="_blank" rel="noopener">X ↗</a></div></details></div><p>Imaginar Juntos · Un proyecto de Rafa Mantas con la imaginación de Ángel Mantas.<br>Si has llegado por el QR de un marcapáginas, ¡bienvenido a la aventura!</p></div></footer>
 <script>
-  function showGroup(name) {
-    document.querySelectorAll('.pueblo-group').forEach(g => g.classList.remove('active'));
-    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
-    document.getElementById('g-' + name).classList.add('active');
-    event.target.classList.add('active');
-  }
-
-  const clrs=['#3B9EE8','#FFD166','#7CC882','#C4A8E8','#FF9A3C','#87CEEB','#FF7F7F'];
-  const pc=document.getElementById('particles');
-  for(let i=0;i<16;i++){
-    const p=document.createElement('div');p.className='pt';
-    const s=Math.random()*16+7;
-    p.style.cssText=`width:${s}px;height:${s}px;background:${clrs[Math.floor(Math.random()*clrs.length)]};left:${Math.random()*100}%;animation-duration:${Math.random()*13+9}s;animation-delay:${Math.random()*9}s;`;
-    pc.appendChild(p);
-  }
-  const de=['💧','⭐','✨','🌊','🫧','💦','🟡','🔵','🟢'];
-  const hd=document.getElementById('heroDrops');
-  for(let i=0;i<12;i++){
-    const d=document.createElement('div');d.className='hd';
-    d.textContent=de[Math.floor(Math.random()*de.length)];
-    d.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*80+5}%;animation-duration:${Math.random()*4+3}s;animation-delay:${Math.random()*4}s;font-size:${Math.random()*1.1+0.7}rem;`;
-    hd.appendChild(d);
-  }
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.1});
-  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+const toggle=document.querySelector('.menu'),links=document.querySelector('.navlinks');
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));links.classList.toggle('open',open)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){toggle.setAttribute('aria-expanded','false');links.classList.remove('open')}});
+const videoIds=['7612378567044812054','7614553228235115798','7633347517542944033','7629746643306384672','7640150220814159137','7697281635896659233','7624951545469144342'];
+videoIds.forEach((id,index)=>{const a=document.createElement('a');a.className='video';a.href='https://www.tiktok.com/@imaginar.juntos/video/'+id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Abrir vídeo destacado '+(index+1)+' de Imaginar Juntos en TikTok');a.innerHTML='<span class="play" aria-hidden="true">▶</span><small>IMAGINAR JUNTOS</small><strong>¿Qué descubrimos<br>hoy?</strong><span>Vídeo destacado '+String(index+1).padStart(2,'0')+' · Ver en TikTok ↗</span>';document.getElementById('videos').append(a)});
+for(let n=1;n<=4;n++){const a=document.createElement('a');a.className='download';a.href='assets/Imagen'+n+'.pdf';a.target='_blank';a.rel='noopener';a.innerHTML='<img src="assets/Imagen'+n+'.png" alt="Vista previa de la lámina '+n+' para colorear" loading="lazy"><span>Descargar lámina '+n+' · PDF ↗</span>';document.getElementById('descargables').append(a)}
+const people=[['papa.png','El padre','Eligió Valle Azul porque parecía un pueblo tranquilo.'],['mama.png','La madre','Huele el barro a kilómetros.'],['comp_rizado.png','Rubén','No para de mover la pierna debajo del pupitre.'],['comp_trenzas.png','Clara','Trenza y sonrisa fácil.'],['comp_gafas.png','Mateo','Duerme con la cabeza dentro de la mochila.'],['comp_pelirroja.png','Nora','Siempre tiene una pregunta.'],['panadero.png','El panadero','Dice que el secreto de su pan es el agua.'],['kioskero.png','El kioskero','Busca explicaciones en los periódicos.'],['profesora.png','La profesora','Lo del sol verde lo ha apuntado en un cuaderno aparte.'],['vecina.png','La vecina','Siempre con la regadera en la mano.'],['ermitano.png','El Ermitaño','Cuando el río habla, es mejor escuchar.'],['lapiz.png','L., el chico del lápiz','Su lápiz de madera oscura guarda un misterio.']];
+people.forEach(([file,name,description])=>{const card=document.createElement('article');const img=document.createElement('img');img.src='assets/'+file;img.alt=name;img.loading='lazy';const title=document.createElement('strong');title.textContent=name;const p=document.createElement('p');p.textContent=description;card.append(img,title,p);document.getElementById('world').append(card)});
 </script>
-</body>
-</html>
+<style>
+.book-art{padding:70px 36px 36px;min-height:420px}.number{z-index:2;top:18px;left:18px;right:18px;width:max-content;max-width:calc(100% - 36px);white-space:normal}.book-art>img{position:relative;z-index:1}
+.brand-mark{background:none;transform:none;border-radius:0;width:36px;height:45px;flex-shrink:0;overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:contain;transform:scale(1.3)}
+.video-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.video-grid .video,.video-grid .video:nth-child(n+5),.video-grid .video:last-child{display:block;grid-column:auto;min-height:0;padding:0;background:#173e4a;border-radius:18px;overflow:hidden}.video:before{display:none}.video-cover{display:block;width:100%;aspect-ratio:1536/2752;object-fit:contain;background:#102a36}.video-caption{display:block;padding:16px 18px}.video .video-caption strong{font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.4;margin:0 0 8px}.video .video-caption span{font-size:12px;color:#d6e7e7}.video .play{top:auto;bottom:108px;left:auto;right:15px;background:#112e3adb}.world img{height:220px;object-fit:contain;mix-blend-mode:normal;filter:none}.world article{min-width:0}.story-image>img{border-radius:0;object-fit:contain;background:transparent}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world img{height:180px}}
+@media(max-width:650px){.video-grid{gap:14px}.video-caption{padding:12px}.video .video-caption strong{font-size:13px}.video .video-caption span{font-size:11px}.video .play{width:34px;height:34px;bottom:110px}.book-art{padding:70px 30px 30px}.world img{height:200px}}
+</style>
+<script>
+// Recursos aportados por el autor. Rutas locales para esta vista previa.
+const packagedAssets={"D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/Una aventura de misterio y humor.png":"assets/escena-rio.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/A+amazon/portada_kindle.jpg":"assets/libro-1.jpg","D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/portada_kindle.jpg":"assets/libro-2.jpg","D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/Alex.png":"assets/alex.png","D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/Leo.png":"assets/leo.png","D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/Nube.png":"assets/nube.png","D:/DOCUMENTACION/ángel/proyecto_libro/1_parte/A+amazon/Pik.png":"assets/pik.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Gema cian enmarcada sobre fondo transparente.png":"assets/gema.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Hombre caricaturesco de pie, postura relajada.png":"assets/padre.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Personaje caricaturesco de pie y sonriente.png":"assets/madre.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Niño caricaturesco en pose casual.png":"assets/ruben.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Niña de trenzas en pose relajada.png":"assets/clara.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Niño caricaturesco relajado, fondo transparente.png":"assets/mateo.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Niña pelirroja en vestido morado.png":"assets/nora.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Chef sonriente de pie, cuerpo entero.png":"assets/panadero-nuevo.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Abuelo caricaturesco con periódico.png":"assets/kioskero-nuevo.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Mujer caricaturesca sonriente en postura natural.png":"assets/profesora-nueva.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Abuelita de rulos con regadera.png":"assets/vecina-nueva.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Anciano barbudo en túnica verde.png":"assets/ermitano-nuevo.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Niño enfadado con lápiz.png":"assets/l.png","D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/Silueta misteriosa con signo de interrogación.png":"assets/padre-de-l.png","D:/Usuarios/Rafa/Downloads/Círculo mágico de padre e hijo.png":"assets/autores-nuevo.png","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/subido_pompeya_reel/Portada.png":"assets/video-pompeya.png","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/colon_reel/portada.png":"assets/video-colon.png","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/sindromen_down_reel/portada.jpeg":"assets/video-down.jpeg","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/7_maravillas_modernas_reel/portada.jpeg":"assets/video-maravillas.jpeg","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/dia_celiacos_reel/portada.jpeg":"assets/video-celiaquia.jpeg","D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/van_gogh_reel/portada.jpeg":"assets/video-van-gogh.jpeg"}; const localImage=path=>{if(!packagedAssets[path])throw new Error('Recurso sin empaquetar: '+path);return packagedAssets[path]};
+const comboRoot='D:/DOCUMENTACION/ángel/proyecto_libro/2_parte/combinaciones/';
+const gem=document.createElement('img');gem.src=localImage(comboRoot+'Gema cian enmarcada sobre fondo transparente.png');gem.alt='';document.querySelector('.brand-mark').replaceChildren(gem);
+document.querySelector('.story-image>img').src=localImage('D:/Usuarios/Rafa/Downloads/Círculo mágico de padre e hijo.png');
+const newPeople={
+'El padre':'Hombre caricaturesco de pie, postura relajada.png',
+'La madre':'Personaje caricaturesco de pie y sonriente.png',
+'Rubén':'Niño caricaturesco en pose casual.png',
+'Clara':'Niña de trenzas en pose relajada.png',
+'Mateo':'Niño caricaturesco relajado, fondo transparente.png',
+'Nora':'Niña pelirroja en vestido morado.png',
+'El panadero':'Chef sonriente de pie, cuerpo entero.png',
+'El kioskero':'Abuelo caricaturesco con periódico.png',
+'La profesora':'Mujer caricaturesca sonriente en postura natural.png',
+'La vecina':'Abuelita de rulos con regadera.png',
+'El Ermitaño':'Anciano barbudo en túnica verde.png',
+'L., el chico del lápiz':'Niño enfadado con lápiz.png'
+};
+document.querySelectorAll('#world article').forEach(card=>{const name=card.querySelector('strong').textContent;if(newPeople[name])card.querySelector('img').src=localImage(comboRoot+newPeople[name])});
+document.querySelectorAll('a').forEach(a=>{if(a.href.includes('instagram.com/imaginar.juntos'))a.textContent='Síguenos en Instagram ↗';if(a.href.includes('tiktok.com/@imaginar.juntos')&&!a.href.includes('/video/'))a.textContent='Síguenos en TikTok ↗'});
+const reelsRoot='D:/DOCUMENTACION/ángel/proyecto_libro/reel_imaginar_juntos/subidos/';
+const covers=[
+['Pompeya, la ciudad congelada en el tiempo','subido_pompeya_reel/Portada.png'],
+['El descubrimiento de América','colon_reel/portada.png'],
+['Síndrome de Down','sindromen_down_reel/portada.jpeg'],
+['Las 7 maravillas del mundo moderno','7_maravillas_modernas_reel/portada.jpeg'],
+['Día Mundial de la Celiaquía','dia_celiacos_reel/portada.jpeg'],
+['Van Gogh','van_gogh_reel/portada.jpeg']
+];
+const videoGrid=document.getElementById('videos');videoGrid.replaceChildren();
+document.querySelector('.explore-note').textContent='Las portadas abren nuestro perfil de TikTok. Descubre allí los vídeos de Ángel Explora.';
+const directVideos=document.createElement('details');directVideos.style.marginTop='25px';const directSummary=document.createElement('summary');directSummary.textContent='Enlaces a los siete vídeos seleccionados';directVideos.append(directSummary);const directList=document.createElement('div');directList.className='school-links';videoIds.forEach((id,i)=>{const a=document.createElement('a');a.href='https://www.tiktok.com/@imaginar.juntos/video/'+id;a.target='_blank';a.rel='noopener';a.textContent='Vídeo '+(i+1)+' ↗';directList.append(a)});directVideos.append(directList);document.querySelector('.explore .wrap').append(directVideos);
+covers.forEach(([title,file])=>{const a=document.createElement('a');a.className='video';a.href='https://www.tiktok.com/@imaginar.juntos';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',title+'. Explorar el perfil de Imaginar Juntos en TikTok');const img=document.createElement('img');img.className='video-cover';img.src=localImage(reelsRoot+file);img.alt='Portada de Ángel Explora: '+title;img.loading='lazy';const caption=document.createElement('div');caption.className='video-caption';const strong=document.createElement('strong');strong.textContent=title;const label=document.createElement('span');label.textContent='Explorar en nuestro TikTok ↗';caption.append(strong,label);a.append(img,caption);videoGrid.append(a)});
+</script>
+<style>
+.explora-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start;margin:35px 0 25px}.explora-shelf figure{margin:0;min-width:0}.explora-shelf figure:nth-child(even){padding-top:25px}.explora-shelf img{width:100%;aspect-ratio:1536/2752;object-fit:contain;border-radius:12px;box-shadow:0 15px 25px #0003}.explora-shelf figcaption{font-size:11px;line-height:1.5;color:#c7d9db;margin-top:12px}.explora-topics{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px 0}.explora-topics span{border:1px solid #ffffff35;border-radius:30px;padding:6px 15px;font-size:12px;color:#e4eeee}.explora-invitation{text-align:center;max-width:640px;margin:35px auto 0}.explora-invitation h3{font-size:30px;margin-bottom:14px}.explora-invitation p{color:#c7d9db;font-size:14px}.explora-invitation .btn{margin-top:8px}.mystery-portrait{background:#253c4c;border-radius:18px;padding:12px}.press{padding-top:55px}.press-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}.press-card{display:flex;flex-direction:column;align-items:start;background:#fff;border:1px solid #153c4620;border-radius:20px;padding:28px;text-decoration:none;transition:transform .2s}.press-card:hover{transform:translateY(-3px)}.press-card .eyebrow{margin-bottom:13px}.press-card h4{font-family:Fredoka,sans-serif;font-weight:500;font-size:25px;line-height:1.25;margin:0 0 22px}.press-card .press-link{margin-top:auto;color:var(--blue);font-size:13px;font-weight:700}.story-image>img{aspect-ratio:1;width:100%;object-fit:contain}
+@media(max-width:900px){.explora-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.explora-shelf figure:nth-child(even){padding-top:0}}
+@media(max-width:650px){.explora-shelf{gap:16px 12px}.explora-shelf figcaption{font-size:10px}.press-grid{grid-template-columns:1fr}.press-card h4{font-size:23px}.explora-invitation h3{font-size:28px}}
+</style>
+<script>
+// Las portadas muestran una selección del catálogo; una sola llamada al perfil.
+const exploreSection=document.querySelector('#explora .wrap');
+exploreSection.querySelector('.section-head p').textContent='Historia, ciencia, arte, viajes y muchas preguntas más. Esto es solo una pequeña muestra del mundo de Ángel Explora.';
+const shelf=document.createElement('div');shelf.className='explora-shelf';shelf.setAttribute('aria-label','Una selección de temas de Ángel Explora');
+covers.forEach(([title,file])=>{const figure=document.createElement('figure');const img=document.createElement('img');img.src=localImage(reelsRoot+file);img.alt='Portada de Ángel Explora: '+title;img.loading='lazy';const caption=document.createElement('figcaption');caption.textContent=title;figure.append(img,caption);shelf.append(figure)});
+document.getElementById('videos').replaceWith(shelf);
+exploreSection.querySelector('.buttons').remove();exploreSection.querySelector('.explore-note').remove();directVideos.remove();
+const topics=document.createElement('div');topics.className='explora-topics';['Historia','Ciencia','Arte y música','Lugares del mundo','Curiosidades'].forEach(text=>{const span=document.createElement('span');span.textContent=text;topics.append(span)});
+const invitation=document.createElement('div');invitation.className='explora-invitation';const heading=document.createElement('h3');heading.textContent='Y esto es solo el principio.';const description=document.createElement('p');description.textContent='Hay muchas más exploraciones que no caben aquí. Descubre todos los vídeos y acompaña a Ángel en sus próximas preguntas.';const cta=document.createElement('a');cta.className='btn yellow';cta.href='https://www.tiktok.com/@imaginar.juntos';cta.target='_blank';cta.rel='noopener';cta.textContent='Ver todo Ángel Explora en TikTok ↗';invitation.append(heading,description,cta);exploreSection.append(topics,invitation);
+const mystery=document.createElement('article');const mysteryImage=document.createElement('img');mysteryImage.src=localImage(comboRoot+'Silueta misteriosa con signo de interrogación.png');mysteryImage.alt='Silueta misteriosa del padre de L. con un signo de interrogación';mysteryImage.className='mystery-portrait';mysteryImage.loading='lazy';const mysteryName=document.createElement('strong');mysteryName.textContent='El padre de L.';const mysteryDescription=document.createElement('p');mysteryDescription.textContent='Solo se le ha mencionado. Aún no ha aparecido… y su identidad sigue siendo un misterio.';mystery.append(mysteryImage,mysteryName,mysteryDescription);document.getElementById('world').append(mystery);
+// Si el archivo de Descargas no está disponible, conservar la ilustración original.
+const familyIllustration=document.querySelector('.story-image>img');familyIllustration.addEventListener('error',()=>{familyIllustration.src='assets/autores.png';familyIllustration.style.borderRadius='50%';},{once:true});if(familyIllustration.complete&&familyIllustration.naturalWidth===0){familyIllustration.src='assets/autores.png';familyIllustration.style.borderRadius='50%';}
+const press=document.createElement('div');press.className='press';press.id='prensa';const pressEyebrow=document.createElement('span');pressEyebrow.className='eyebrow';pressEyebrow.textContent='Imaginar Juntos en los medios';const pressTitle=document.createElement('h3');pressTitle.style.fontSize='32px';pressTitle.textContent='Una historia que también se cuenta fuera.';const pressGrid=document.createElement('div');pressGrid.className='press-grid';
+const pressArticles=[['El Nuevo Observador','Ángel Mantas y el origen de Valle Azul','https://elnuevoobservador.com/angel-mantas-el-nino-que-convirtio-su-imaginacion-en-una-novela-infantil/'],['Info Linares','Imaginar Juntos: lectura y creatividad infantil','https://www.infolinares.com/imaginar-juntos-un-proyecto-de-linares-que-fomenta-la-lectura-y-la-creatividad-infantil-gracias-a-la-imaginacion-de-angel-mantas-padilla-un-nino-de-ocho-anos/']];
+pressArticles.forEach(([name,label,url])=>{const a=document.createElement('a');a.className='press-card';a.href=url;a.target='_blank';a.rel='noopener';const source=document.createElement('span');source.className='eyebrow';source.textContent=name;const title=document.createElement('h4');title.textContent=label;const link=document.createElement('span');link.className='press-link';link.textContent='Leer el artículo ↗';a.append(source,title,link);pressGrid.append(a)});press.append(pressEyebrow,pressTitle,pressGrid);document.querySelector('#familias>.wrap').append(press);
+</script>
+<style>
+/* Ocultar el aro blanco integrado en la imagen circular de respaldo. */
+.story-image>img{clip-path:circle(47% at 50% 50%)}
+</style>
+</body></html>
