@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Valle Azul · El secreto del caos</title>
+  <!-- ÚNICA LÍNEA QUE HAY QUE EDITAR: cambia la URL que sigue a "url=" -->
+  <meta http-equiv="refresh" content="0; url=https://www.amazon.es/dp/B0HN58DQNB">
+</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem">
+  <p>Te llevamos al libro…</p>
+  <p><a id="enlace" href="#">Si no se abre solo, pulsa aquí</a></p>
+  <script>
+    var m = document.querySelector('meta[http-equiv="refresh"]').getAttribute("content");
+    document.getElementById("enlace").href = m.split("url=")[1];
+  </script>
+</body>
+</html>
